@@ -12,7 +12,7 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 **Live demo:** coming soon · **Get MailDraft:** [pronauman.com](https://pronauman.com)
 
-![MailDraft admin panel: mailboxes, daily draft limits, drafts per day and recent AI activity](screenshots/overview.png)
+![MailDraft dashboard: drafts per day by AI app, reply rate, bounce rate, Gmail labels and mailboxes](screenshots/overview.png)
 
 ---
 
@@ -23,9 +23,11 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 | **Drafts with attachments** | Upload CVs, portfolios or rate cards once. Your AI attaches them by name: *"use my Hospitality CV"*. |
 | **Threaded follow-ups** | Your AI finds the email you sent and writes the follow-up in the same Gmail thread. |
 | **Reply and bounce tracking** | Give it the addresses from your tracking sheet and get back *replied*, *auto-reply*, *bounced* or *no reply* for each. Your AI can then update the sheet. |
+| **Gmail labels** | Your AI labels drafts as it writes them (*Applied*, *Follow-up*) and labels emails later (*Interview*, *Rejected*), so your Gmail stays organised. |
 | **Gmail search** | Full Gmail search syntax: `in:sent to:hr@company.example newer_than:7d`. |
 | **Several Gmail accounts** | Connect many mailboxes. On the consent screen you choose which ones each AI app may use. |
 | **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
+| **Analytics dashboard** | Drafts per day by AI app, week-over-week change, reply rate, bounce rate, Gmail label counts and per-mailbox numbers. |
 | **Admin panel** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
 
 ## Who it is for
@@ -42,6 +44,8 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 > For every lead in my sheet that I emailed last week and that hasn't replied, draft a short follow-up in the same thread.
 
 > Check replies for the addresses in column C and mark Replied or Bounced in the Status column.
+
+> Label every reply that invites me to an interview as "Interview" in Gmail.
 
 ## How MailDraft is different
 
@@ -70,10 +74,11 @@ flowchart LR
 | Tool | What it does |
 |---|---|
 | `list_mailboxes` | Mailboxes the app may use, with today's draft count, daily limit and stored attachments |
-| `create_draft` | Save a Gmail draft with optional attachments; can thread it as a follow-up |
+| `create_draft` | Save a Gmail draft with optional attachments and Gmail labels; can thread it as a follow-up |
 | `search_mail` | Search the mailbox with Gmail search syntax |
 | `read_message` | Read one email's headers and text |
 | `check_replies` | Replied / auto-reply / bounced / no reply for a list of addresses |
+| `label_message` | Add or remove Gmail labels on an email, e.g. *Interview* |
 | `list_drafts` | Drafts still waiting for review |
 | `delete_draft` | Delete one draft, e.g. to replace it with a corrected version |
 
