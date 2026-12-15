@@ -12,7 +12,7 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 **Try it free:** [maildraft-theta.vercel.app/signup](https://maildraft-theta.vercel.app/signup) (free beta) · **Get MailDraft for your team:** [pronauman.com](https://pronauman.com)
 
-![MailDraft dashboard: drafts per day by AI app, reply rate, bounce rate, Gmail labels and mailboxes](screenshots/overview.png)
+![MailDraft dashboard: KPI cards, drafts per day against the previous period, drafts by AI app, reply outcomes, Gmail labels and mailboxes](screenshots/overview.png)
 
 ---
 
@@ -115,8 +115,8 @@ Works with AI apps that connect to remote MCP servers:
     <td><img src="screenshots/connect.png" alt="Connect page with steps for Claude, ChatGPT, Gemini and other MCP apps"><br><sub>Connect: steps for each AI app</sub></td>
   </tr>
   <tr>
+    <td><img src="screenshots/account.png" alt="Account page with free beta plan usage, password change and account deletion"><br><sub>Account: plan usage, password, delete account</sub></td>
     <td><img src="screenshots/mobile.png" alt="Mobile layout" width="240"><br><sub>Works on mobile</sub></td>
-    <td></td>
   </tr>
 </table>
 
