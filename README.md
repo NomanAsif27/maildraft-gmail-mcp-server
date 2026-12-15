@@ -20,7 +20,7 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 | | |
 |---|---|
-| **Drafts with attachments** | Upload CVs, portfolios or rate cards once. Your AI attaches them by name: *"use my Hospitality CV"*. |
+| **Drafts with attachments** | Upload CVs, portfolios or rate cards once, or add them from a Google Drive, Google Docs or Dropbox link. Your AI attaches them by name: *"use my Hospitality CV"*, and can replace a file from a link after you update it. |
 | **Threaded follow-ups** | Your AI finds the email you sent and writes the follow-up in the same Gmail thread. |
 | **Reply and bounce tracking** | Give it the addresses from your tracking sheet and get back *replied*, *auto-reply*, *bounced* or *no reply* for each. Your AI can then update the sheet. |
 | **Gmail labels** | Your AI labels drafts as it writes them (*Applied*, *Follow-up*) and labels emails later (*Interview*, *Rejected*), so your Gmail stays organised. |
@@ -80,6 +80,7 @@ flowchart LR
 | `read_message` | Read one email's headers and text |
 | `check_replies` | Replied / auto-reply / bounced / no reply for a list of addresses |
 | `label_message` | Add or remove Gmail labels on an email, e.g. *Interview* |
+| `add_attachment_from_link` | Save a file from a Google Drive, Docs or Dropbox link, e.g. an updated CV |
 | `list_drafts` | Drafts still waiting for review |
 | `delete_draft` | Delete one draft, e.g. to replace it with a corrected version |
 
