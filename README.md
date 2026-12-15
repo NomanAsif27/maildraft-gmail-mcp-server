@@ -30,7 +30,8 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 | **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
 | **Analytics dashboard** | Drafts per day by AI app, week-over-week change, reply rate, bounce rate, label counts and per-mailbox numbers. |
 | **Dashboard** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
-| **Free beta accounts** | Sign up with email and password. Each account is private: your mailboxes, files, apps and activity are visible only to you. |
+| **Free beta accounts** | Sign up with email and password, confirmed with a 6-digit code. Each account is private: your mailboxes, files, apps and activity are visible only to you. |
+| **Daily and weekly emails** | A daily summary of drafts waiting for you to send, replies, bounces and mailbox problems, and a weekly report on Mondays. Switch them off any time. |
 
 ## Who it is for
 
@@ -148,6 +149,9 @@ Yes. Add as many mailboxes as your plan allows, from any mix of providers, and c
 
 **What does the free beta include?**
 One mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 1 connected AI app. Limits may change during the beta.
+
+**Can I get higher limits?**
+Yes. The Pro plan raises the limits to 5 mailboxes, 100 drafts a day per mailbox and 10 AI apps, and Team is a private install for your company. Open Plans in the dashboard and contact us to upgrade.
 
 **Is the source code available?**
 The source is private. You can use the hosted free beta, or get a private install for your team. See below.
