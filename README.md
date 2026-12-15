@@ -10,7 +10,7 @@ MailDraft is a remote MCP (Model Context Protocol) server for Gmail. AI assistan
 
 It has no send tool. Every email waits in your Drafts folder until you review it and send it yourself.
 
-**Live:** [maildraft-theta.vercel.app](https://maildraft-theta.vercel.app) · **Get MailDraft:** [pronauman.com](https://pronauman.com)
+**Try it free:** [maildraft-theta.vercel.app/signup](https://maildraft-theta.vercel.app/signup) (free beta) · **Get MailDraft for your team:** [pronauman.com](https://pronauman.com)
 
 ![MailDraft dashboard: drafts per day by AI app, reply rate, bounce rate, Gmail labels and mailboxes](screenshots/overview.png)
 
@@ -28,7 +28,8 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 | **Several Gmail accounts** | Connect many mailboxes. On the consent screen you choose which ones each AI app may use. |
 | **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
 | **Analytics dashboard** | Drafts per day by AI app, week-over-week change, reply rate, bounce rate, Gmail label counts and per-mailbox numbers. |
-| **Admin panel** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
+| **Dashboard** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
+| **Free beta accounts** | Sign up with email and password. Each account is private: your mailboxes, files, apps and activity are visible only to you. |
 
 ## Who it is for
 
@@ -61,11 +62,11 @@ flowchart LR
   C["AI app: Claude, ChatGPT, Gemini, ..."] -- "OAuth 2.1 + PKCE sign-in" --> M[MailDraft server]
   C -- "MCP tools over HTTPS" --> M
   M -- "IMAP with app password:<br/>save drafts, search, read" --> G[(Gmail)]
-  O[You] -- "admin panel" --> M
+  O[You] -- "dashboard" --> M
   O -- "review and send" --> G
 ```
 
-1. Add a Gmail mailbox with a Google app password and upload your attachments.
+1. Create a free account, add a Gmail mailbox with a Google app password and upload your attachments.
 2. In your AI app, add MailDraft's server URL as a custom connector or app, then approve it on the MailDraft consent screen.
 3. Ask your AI to write, follow up or check replies. Drafts show up in Gmail, ready for you to send.
 
@@ -93,7 +94,8 @@ Works with AI apps that connect to remote MCP servers:
 ## Security
 
 - **Drafts only.** The server has no code path that sends email.
-- **Your approval for every app.** Each AI app goes through a consent screen behind your admin password, and only gets the mailboxes you tick.
+- **Your approval for every app.** Each AI app goes through a consent screen where you sign in to your MailDraft account, and only gets the mailboxes you tick.
+- **Private accounts.** Passwords are hashed with scrypt, and every account only reaches its own mailboxes and data.
 - **Encrypted secrets.** App passwords are stored with AES-256-GCM. OAuth tokens are stored only as hashes, refresh tokens rotate on every use, and authorization codes are single use.
 - **Easy to revoke.** Revoke an app in MailDraft, pause a mailbox, or delete the app password in your Google account.
 
@@ -139,8 +141,11 @@ Any AI app that can add a remote MCP server: Claude, ChatGPT, Gemini, Meta Muse 
 **Can it handle more than one Gmail account?**
 Yes. Add as many mailboxes as you need and choose which ones each connected app may use.
 
+**What does the free beta include?**
+One Gmail mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 2 connected AI apps. Limits may change during the beta.
+
 **Is the source code available?**
-The source is private. MailDraft is available as a hosted setup or as a private install for your team. See below.
+The source is private. You can use the hosted free beta, or get a private install for your team. See below.
 
 ## Get MailDraft
 
