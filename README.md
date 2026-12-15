@@ -1,8 +1,8 @@
-# MailDraft: Gmail MCP Server for Claude and AI Agents
+# MailDraft: Gmail MCP Server for Claude, ChatGPT, Gemini and AI Agents
 
-**Let Claude write your Gmail drafts, with your CV or other files attached, and you press Send.**
+**Let your AI assistant write your Gmail drafts, with your CV or other files attached, and you press Send.**
 
-MailDraft is a remote MCP (Model Context Protocol) server for Gmail. Claude and other AI assistants use it to:
+MailDraft is a remote MCP (Model Context Protocol) server for Gmail. AI assistants such as Claude, ChatGPT and Gemini use it to:
 
 - write emails as **Gmail drafts with attachments**;
 - thread **follow-ups** under the emails you already sent;
@@ -20,13 +20,13 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 | | |
 |---|---|
-| ✉️ **Drafts with attachments** | Upload CVs, portfolios or rate cards once. Claude attaches them by name: *"use my Hospitality CV"*. |
-| 🧵 **Threaded follow-ups** | Claude finds the email you sent and writes the follow-up in the same Gmail thread. |
-| 📬 **Reply and bounce tracking** | Give it the addresses from your tracking sheet and get back *replied*, *auto-reply*, *bounced* or *no reply* for each. Claude can then update the sheet. |
-| 🔍 **Gmail search** | Full Gmail search syntax: `in:sent to:hr@company.com newer_than:7d`. |
-| 👥 **Several Gmail accounts** | Connect many mailboxes. On the consent screen you choose which ones each AI app may use. |
-| 🛑 **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
-| 📊 **Admin panel** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
+| **Drafts with attachments** | Upload CVs, portfolios or rate cards once. Your AI attaches them by name: *"use my Hospitality CV"*. |
+| **Threaded follow-ups** | Your AI finds the email you sent and writes the follow-up in the same Gmail thread. |
+| **Reply and bounce tracking** | Give it the addresses from your tracking sheet and get back *replied*, *auto-reply*, *bounced* or *no reply* for each. Your AI can then update the sheet. |
+| **Gmail search** | Full Gmail search syntax: `in:sent to:hr@company.example newer_than:7d`. |
+| **Several Gmail accounts** | Connect many mailboxes. On the consent screen you choose which ones each AI app may use. |
+| **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
+| **Admin panel** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
 
 ## Who it is for
 
@@ -37,7 +37,7 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 ## Example prompts
 
-> Draft an application to careers@northwindhotels.com for the Front Office Associate role and attach my Hospitality CV.
+> Draft an application to careers@northwind.example for the Front Office Associate role and attach my Hospitality CV.
 
 > For every lead in my sheet that I emailed last week and that hasn't replied, draft a short follow-up in the same thread.
 
@@ -47,14 +47,14 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 - **Attachments work.** Many Gmail MCP servers create text-only drafts. At the time of writing, Google's own Gmail MCP `create_draft` tool does not support them either. MailDraft attaches your stored files.
 - **No Google Cloud project, no app verification.** MailDraft signs in to Gmail over IMAP with a Google **app password**. You don't need to set up OAuth consent screens or the Gmail API, and you don't wait for Google's restricted-scope security review.
-- **Works in Claude on the web, desktop and mobile.** It is a hosted remote MCP server with standard OAuth sign-in, not a script that only runs on one laptop.
+- **Works with the AI app you already use.** Claude, ChatGPT, Gemini and other apps that accept remote MCP servers, on the web, desktop and mobile. It is a hosted server with standard OAuth sign-in, not a script that only runs on one laptop.
 - **Safe by default.** There is no send tool, you pick which mailboxes each app may use, daily draft limits apply, and every call is logged.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  C[Claude or any MCP client] -- "OAuth 2.1 + PKCE sign-in" --> M[MailDraft server]
+  C["AI app: Claude, ChatGPT, Gemini, ..."] -- "OAuth 2.1 + PKCE sign-in" --> M[MailDraft server]
   C -- "MCP tools over HTTPS" --> M
   M -- "IMAP with app password:<br/>save drafts, search, read" --> G[(Gmail)]
   O[You] -- "admin panel" --> M
@@ -62,8 +62,8 @@ flowchart LR
 ```
 
 1. Add a Gmail mailbox with a Google app password and upload your attachments.
-2. In Claude, add MailDraft as a custom connector and approve it on the MailDraft consent screen.
-3. Ask Claude to write, follow up or check replies. Drafts show up in Gmail, ready for you to send.
+2. In your AI app, add MailDraft's server URL as a custom connector or app, then approve it on the MailDraft consent screen.
+3. Ask your AI to write, follow up or check replies. Drafts show up in Gmail, ready for you to send.
 
 ## MCP tools
 
@@ -77,7 +77,13 @@ flowchart LR
 | `list_drafts` | Drafts still waiting for review |
 | `delete_draft` | Delete one draft, e.g. to replace it with a corrected version |
 
-Works with **Claude** (claude.ai, Claude Desktop, Claude mobile), **Claude Code**, and other MCP clients that support OAuth.
+Works with AI apps that connect to remote MCP servers:
+
+- **Claude** (web, desktop, mobile) and **Claude Code**
+- **ChatGPT** (custom MCP connectors)
+- **Gemini** (custom apps in the Gemini app, Gemini CLI)
+- **Meta Muse** (through a custom connector)
+- **Cursor**, **VS Code / GitHub Copilot**, **Windsurf** and other MCP clients that support Streamable HTTP and OAuth
 
 ## Security
 
@@ -98,8 +104,12 @@ Works with **Claude** (claude.ai, Claude Desktop, Claude mobile), **Claude Code*
     <td><img src="screenshots/add-mailbox.png" alt="Add a Gmail mailbox with an app password"><br><sub>Add a Gmail mailbox with an app password</sub></td>
   </tr>
   <tr>
-    <td><img src="screenshots/connections.png" alt="Connected AI apps and their mailbox access"><br><sub>Connections: approved AI apps</sub></td>
+    <td><img src="screenshots/connections.png" alt="Connected AI apps: Claude, ChatGPT and Gemini CLI with their mailbox access"><br><sub>Connections: Claude, ChatGPT, Gemini and more</sub></td>
+    <td><img src="screenshots/connect.png" alt="Connect page with steps for Claude, ChatGPT, Gemini and other MCP apps"><br><sub>Connect: steps for each AI app</sub></td>
+  </tr>
+  <tr>
     <td><img src="screenshots/mobile.png" alt="Mobile layout" width="240"><br><sub>Works on mobile</sub></td>
+    <td></td>
   </tr>
 </table>
 
@@ -119,7 +129,7 @@ No. MailDraft uses IMAP with a Google app password. You need 2-Step Verification
 Yes, if the Workspace admin allows app passwords.
 
 **Which AI assistants can use it?**
-Claude on the web, desktop and mobile, Claude Code, and other MCP clients that support remote servers with OAuth.
+Any AI app that can add a remote MCP server: Claude, ChatGPT, Gemini, Meta Muse (via a custom connector), Cursor, VS Code and others. What your app allows can depend on its plan and region.
 
 **Can it handle more than one Gmail account?**
 Yes. Add as many mailboxes as you need and choose which ones each connected app may use.
@@ -131,7 +141,7 @@ The source is private. MailDraft is available as a hosted setup or as a private 
 
 I set MailDraft up for individuals and teams:
 
-- **Hosted for you:** your own MailDraft instance with your domain, ready to connect to Claude.
+- **Hosted for you:** your own MailDraft instance with your domain, ready to connect to your AI apps.
 - **Install for your team:** deployed on your infrastructure, with handover.
 - **Custom features:** other email providers, CRM or Google Sheets workflows, team accounts.
 
@@ -139,4 +149,4 @@ I set MailDraft up for individuals and teams:
 
 ---
 
-© 2026 Noman Asif. MailDraft is not affiliated with or endorsed by Google or Anthropic. Gmail is a trademark of Google LLC. Claude is a trademark of Anthropic.
+© 2026 Noman Asif. MailDraft is not affiliated with or endorsed by Google, Anthropic, OpenAI or Meta. Gmail and Gemini are trademarks of Google LLC, Claude of Anthropic, ChatGPT of OpenAI, and Muse of Meta.
