@@ -1,10 +1,10 @@
-# MailDraft: Gmail MCP Server for Claude, ChatGPT, Gemini and AI Agents
+# MailDraft: Gmail and IMAP Email MCP Server for Claude, ChatGPT, Gemini and AI Agents
 
-**Let your AI assistant write your Gmail drafts, with your CV or other files attached, and you press Send.**
+**Let your AI assistant write your email drafts in Gmail, Yahoo, iCloud, Zoho or your own domain, with your CV or other files attached, and you press Send.**
 
-MailDraft is a remote MCP (Model Context Protocol) server for Gmail. AI assistants such as Claude, ChatGPT and Gemini use it to:
+MailDraft is a remote MCP (Model Context Protocol) server for Gmail and any IMAP mailbox: Yahoo Mail, AOL, iCloud Mail, Zoho Mail, Fastmail, GMX, Yandex, and your own domain on cPanel or another host. AI assistants such as Claude, ChatGPT and Gemini use it to:
 
-- write emails as **Gmail drafts with attachments**;
+- write emails as **drafts with attachments**;
 - thread **follow-ups** under the emails you already sent;
 - check **who replied, who sent an auto-reply and which addresses bounced**.
 
@@ -12,7 +12,7 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 **Try it free:** [ai-maildraft.vercel.app/signup](https://ai-maildraft.vercel.app/signup) (free beta) · **Get MailDraft for your team:** [pronauman.com](https://pronauman.com)
 
-![MailDraft dashboard: KPI cards, drafts per day against the previous period, drafts by AI app, reply outcomes, Gmail labels and mailboxes](screenshots/overview.png)
+![MailDraft dashboard: KPI cards, drafts per day against the previous period, drafts by AI app, reply outcomes, labels and mailboxes](screenshots/overview.png)
 
 ---
 
@@ -21,13 +21,14 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 | | |
 |---|---|
 | **Drafts with attachments** | Upload CVs, portfolios or rate cards once, or add them from a Google Drive, Google Docs or Dropbox link. Your AI attaches them by name: *"use my Hospitality CV"*, and can replace a file from a link after you update it. |
-| **Threaded follow-ups** | Your AI finds the email you sent and writes the follow-up in the same Gmail thread. |
+| **Threaded follow-ups** | Your AI finds the email you sent and writes the follow-up in the same thread. |
 | **Reply and bounce tracking** | Give it the addresses from your tracking sheet and get back *replied*, *auto-reply*, *bounced* or *no reply* for each. Your AI can then update the sheet. |
-| **Gmail labels** | Your AI labels drafts as it writes them (*Applied*, *Follow-up*) and labels emails later (*Interview*, *Rejected*), so your Gmail stays organised. |
-| **Gmail search** | Full Gmail search syntax: `in:sent to:hr@company.example newer_than:7d`. |
-| **Several Gmail accounts** | Connect many mailboxes. On the consent screen you choose which ones each AI app may use. |
+| **Many providers** | Gmail, Yahoo Mail, AOL, iCloud Mail, Zoho Mail, Fastmail, GMX, Yandex, or any IMAP server such as your own domain on cPanel. Pick the provider, paste an app password, done. |
+| **Labels** | Your AI labels drafts as it writes them (*Applied*, *Follow-up*) and labels emails later (*Interview*, *Rejected*). Gmail gets real labels; other providers get IMAP keywords, shown as tags in Thunderbird, Apple Mail and others, where the server supports them. |
+| **Search** | Gmail-style search everywhere: `in:sent to:hr@company.example newer_than:7d`. Gmail mailboxes accept the full Gmail syntax; other providers support the common operators (from, to, subject, in, dates, unread, labels). |
+| **Several mailboxes** | Connect many mailboxes, from different providers if you like. On the consent screen you choose which ones each AI app may use. |
 | **Never sends** | Drafts only, by design. You stay in control of every email that leaves your account. |
-| **Analytics dashboard** | Drafts per day by AI app, week-over-week change, reply rate, bounce rate, Gmail label counts and per-mailbox numbers. |
+| **Analytics dashboard** | Drafts per day by AI app, week-over-week change, reply rate, bounce rate, label counts and per-mailbox numbers. |
 | **Dashboard** | Mailboxes, attachments, connected apps, daily draft limits and a full activity log. |
 | **Free beta accounts** | Sign up with email and password. Each account is private: your mailboxes, files, apps and activity are visible only to you. |
 
@@ -46,12 +47,12 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 
 > Check replies for the addresses in column C and mark Replied or Bounced in the Status column.
 
-> Label every reply that invites me to an interview as "Interview" in Gmail.
+> Label every reply that invites me to an interview as "Interview".
 
 ## How MailDraft is different
 
 - **Attachments work.** Many Gmail MCP servers create text-only drafts. At the time of writing, Google's own Gmail MCP `create_draft` tool does not support them either. MailDraft attaches your stored files.
-- **No Google Cloud project, no app verification.** MailDraft signs in to Gmail over IMAP with a Google **app password**. You don't need to set up OAuth consent screens or the Gmail API, and you don't wait for Google's restricted-scope security review.
+- **No Google Cloud project, no app verification.** MailDraft signs in over IMAP with an **app password** from your mail provider. You don't need to set up OAuth consent screens or the Gmail API, and you don't wait for Google's restricted-scope security review.
 - **Works with the AI app you already use.** Claude, ChatGPT, Gemini and other apps that accept remote MCP servers, on the web, desktop and mobile. It is a hosted server with standard OAuth sign-in, not a script that only runs on one laptop.
 - **Safe by default.** There is no send tool, you pick which mailboxes each app may use, daily draft limits apply, and every call is logged.
 
@@ -61,25 +62,25 @@ It has no send tool. Every email waits in your Drafts folder until you review it
 flowchart LR
   C["AI app: Claude, ChatGPT, Gemini, ..."] -- "OAuth 2.1 + PKCE sign-in" --> M[MailDraft server]
   C -- "MCP tools over HTTPS" --> M
-  M -- "IMAP with app password:<br/>save drafts, search, read" --> G[(Gmail)]
+  M -- "IMAP with app password:<br/>save drafts, search, read" --> G[(Gmail, Yahoo, iCloud,<br/>Zoho, own domain)]
   O[You] -- "dashboard" --> M
   O -- "review and send" --> G
 ```
 
-1. Create a free account, add a Gmail mailbox with a Google app password and upload your attachments.
+1. Create a free account, add a mailbox (Gmail, Yahoo, iCloud, Zoho, your own domain and more) with an app password and upload your attachments.
 2. In your AI app, add MailDraft's server URL as a custom connector or app, then approve it on the MailDraft consent screen.
-3. Ask your AI to write, follow up or check replies. Drafts show up in Gmail, ready for you to send.
+3. Ask your AI to write, follow up or check replies. Drafts show up in your Drafts folder, ready for you to send.
 
 ## MCP tools
 
 | Tool | What it does |
 |---|---|
 | `list_mailboxes` | Mailboxes the app may use, with today's draft count, daily limit and stored attachments |
-| `create_draft` | Save a Gmail draft with optional attachments and Gmail labels; can thread it as a follow-up |
-| `search_mail` | Search the mailbox with Gmail search syntax |
+| `create_draft` | Save a draft with optional attachments and labels; can thread it as a follow-up |
+| `search_mail` | Search the mailbox with Gmail-style search |
 | `read_message` | Read one email's headers and text |
 | `check_replies` | Replied / auto-reply / bounced / no reply for a list of addresses |
-| `label_message` | Add or remove Gmail labels on an email, e.g. *Interview* |
+| `label_message` | Add or remove labels on an email, e.g. *Interview* |
 | `add_attachment_from_link` | Save a file from a Google Drive, Docs or Dropbox link, e.g. an updated CV |
 | `list_drafts` | Drafts still waiting for review |
 | `delete_draft` | Delete one draft, e.g. to replace it with a corrected version |
@@ -109,7 +110,7 @@ Works with AI apps that connect to remote MCP servers:
   </tr>
   <tr>
     <td><img src="screenshots/activity.png" alt="Activity log of AI tool calls"><br><sub>Activity: every tool call and change</sub></td>
-    <td><img src="screenshots/add-mailbox.png" alt="Add a Gmail mailbox with an app password"><br><sub>Add a Gmail mailbox with an app password</sub></td>
+    <td><img src="screenshots/add-mailbox.png" alt="Add a mailbox: pick Gmail, Yahoo, iCloud, Zoho or your own IMAP server"><br><sub>Add a mailbox: Gmail, Yahoo, iCloud, Zoho or your own domain</sub></td>
   </tr>
   <tr>
     <td><img src="screenshots/connections.png" alt="Connected AI apps: Claude, ChatGPT and Gemini CLI with their mailbox access"><br><sub>Connections: Claude, ChatGPT, Gemini and more</sub></td>
@@ -128,10 +129,13 @@ Next.js 16 · TypeScript · Tailwind CSS · shadcn/ui · Model Context Protocol 
 ## FAQ
 
 **Does MailDraft send emails?**
-No. It only creates drafts. You open Gmail, review each draft and press Send yourself.
+No. It only creates drafts. You open your mail app, review each draft and press Send yourself.
 
 **Do I need the Gmail API or a Google Cloud project?**
 No. MailDraft uses IMAP with a Google app password. You need 2-Step Verification on the Google account to create one.
+
+**Which email providers work?**
+Gmail and Google Workspace, Yahoo Mail, AOL, iCloud Mail, Zoho Mail, Fastmail, GMX, Yandex, and any mailbox with IMAP, such as your own domain on cPanel, Hostinger or Namecheap. Outlook.com and Microsoft 365 are not supported yet: Microsoft no longer allows app passwords for IMAP there.
 
 **Does it work with Google Workspace accounts?**
 Yes, if the Workspace admin allows app passwords.
@@ -139,11 +143,11 @@ Yes, if the Workspace admin allows app passwords.
 **Which AI assistants can use it?**
 Any AI app that can add a remote MCP server: Claude, ChatGPT, Gemini, Meta Muse (via a custom connector), Cursor, VS Code and others. What your app allows can depend on its plan and region.
 
-**Can it handle more than one Gmail account?**
-Yes. Add as many mailboxes as you need and choose which ones each connected app may use.
+**Can it handle more than one mailbox?**
+Yes. Add as many mailboxes as your plan allows, from any mix of providers, and choose which ones each connected app may use.
 
 **What does the free beta include?**
-One Gmail mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 1 connected AI app. Limits may change during the beta.
+One mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 1 connected AI app. Limits may change during the beta.
 
 **Is the source code available?**
 The source is private. You can use the hosted free beta, or get a private install for your team. See below.
@@ -160,4 +164,4 @@ I set MailDraft up for individuals and teams:
 
 ---
 
-© 2026 Noman Asif. MailDraft is not affiliated with or endorsed by Google, Anthropic, OpenAI or Meta. Gmail and Gemini are trademarks of Google LLC, Claude of Anthropic, ChatGPT of OpenAI, and Muse of Meta.
+© 2026 Noman Asif. MailDraft is not affiliated with or endorsed by Google, Anthropic, OpenAI or Meta. Gmail and Gemini are trademarks of Google LLC, Claude of Anthropic, ChatGPT of OpenAI, and Muse of Meta. Other product names belong to their owners.
