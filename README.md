@@ -142,7 +142,7 @@ Any AI app that can add a remote MCP server: Claude, ChatGPT, Gemini, Meta Muse 
 Yes. Add as many mailboxes as you need and choose which ones each connected app may use.
 
 **What does the free beta include?**
-One Gmail mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 2 connected AI apps. Limits may change during the beta.
+One Gmail mailbox, 10 drafts a day, 2 attachments up to 2 MB each, and 1 connected AI app. Limits may change during the beta.
 
 **Is the source code available?**
 The source is private. You can use the hosted free beta, or get a private install for your team. See below.
