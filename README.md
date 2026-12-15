@@ -10,7 +10,7 @@ MailDraft is a remote MCP (Model Context Protocol) server for Gmail. AI assistan
 
 It has no send tool. Every email waits in your Drafts folder until you review it and send it yourself.
 
-**Try it free:** [maildraft-theta.vercel.app/signup](https://maildraft-theta.vercel.app/signup) (free beta) · **Get MailDraft for your team:** [pronauman.com](https://pronauman.com)
+**Try it free:** [ai-maildraft.vercel.app/signup](https://ai-maildraft.vercel.app/signup) (free beta) · **Get MailDraft for your team:** [pronauman.com](https://pronauman.com)
 
 ![MailDraft dashboard: KPI cards, drafts per day against the previous period, drafts by AI app, reply outcomes, Gmail labels and mailboxes](screenshots/overview.png)
 
