@@ -118,7 +118,7 @@ Works with AI apps that connect to remote MCP servers:
     <td><img src="screenshots/connect.png" alt="Connect page with steps for Claude, ChatGPT, Gemini and other MCP apps"><br><sub>Connect: steps for each AI app</sub></td>
   </tr>
   <tr>
-    <td><img src="screenshots/account.png" alt="Account page with free beta plan usage, password change and account deletion"><br><sub>Account: plan usage, password, delete account</sub></td>
+    <td><img src="screenshots/account.png" alt="Account page with free beta plan usage, password change and email settings"><br><sub>Account: plan usage, password, emails</sub></td>
     <td><img src="screenshots/mobile.png" alt="Mobile layout" width="240"><br><sub>Works on mobile</sub></td>
   </tr>
 </table>
